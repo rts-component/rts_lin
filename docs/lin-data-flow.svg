@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 480" role="img" aria-labelledby="title description">
+  <title id="title">LIN data flow by publisher role</title>
+  <desc id="description">The master always sends the Header. If the master is the publisher, its Response travels to slave subscribers. If a slave is the publisher, the master sends the Header to the slave and the slave sends the Response to the master and other subscribers.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#6d28d9"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="480" rx="18" fill="#f8fafc"/>
+  <text x="560" y="42" fill="#172033" font-family="sans-serif" font-size="24" font-weight="700" text-anchor="middle">LIN Data Flow</text>
+  <text x="560" y="66" fill="#64748b" font-family="sans-serif" font-size="14" text-anchor="middle">Logical direction over the shared LIN bus</text>
+
+  <rect x="30" y="88" width="1060" height="150" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="58" y="119" fill="#0f766e" font-family="sans-serif" font-size="15" font-weight="700" letter-spacing="1">MASTER AS PUBLISHER</text>
+  <rect x="70" y="140" width="250" height="70" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+  <text x="195" y="169" fill="#172033" font-family="sans-serif" font-size="17" font-weight="700" text-anchor="middle">Master</text>
+  <text x="195" y="192" fill="#475569" font-family="sans-serif" font-size="13" text-anchor="middle">Sends Header + Response</text>
+  <rect x="800" y="140" width="250" height="70" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="925" y="169" fill="#172033" font-family="sans-serif" font-size="17" font-weight="700" text-anchor="middle">Slave subscribers</text>
+  <text x="925" y="192" fill="#475569" font-family="sans-serif" font-size="13" text-anchor="middle">Receive the Response</text>
+  <line x1="340" y1="175" x2="780" y2="175" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="560" y="159" fill="#0f766e" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">Header + Response</text>
+
+  <rect x="30" y="258" width="1060" height="190" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="58" y="289" fill="#6d28d9" font-family="sans-serif" font-size="15" font-weight="700" letter-spacing="1">SLAVE AS PUBLISHER</text>
+  <rect x="70" y="320" width="250" height="80" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+  <text x="195" y="346" fill="#172033" font-family="sans-serif" font-size="16" font-weight="700" text-anchor="middle">Master</text>
+  <text x="195" y="370" fill="#475569" font-family="sans-serif" font-size="13" text-anchor="middle">Sends Header</text>
+  <text x="195" y="389" fill="#6d28d9" font-family="sans-serif" font-size="13" text-anchor="middle">Receive the Response</text>
+  <rect x="800" y="320" width="250" height="80" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+  <text x="925" y="346" fill="#172033" font-family="sans-serif" font-size="16" font-weight="700" text-anchor="middle">Slave publisher</text>
+  <text x="925" y="370" fill="#475569" font-family="sans-serif" font-size="13" text-anchor="middle">Sends the Response</text>
+  <line x1="330" y1="342" x2="790" y2="342" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="560" y="327" fill="#0f766e" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">Header</text>
+  <line x1="790" y1="385" x2="330" y2="385" stroke="#6d28d9" stroke-width="4" marker-end="url(#arrow-purple)"/>
+  <text x="560" y="423" fill="#6d28d9" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">Response</text>
+</svg>

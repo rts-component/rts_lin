@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 310" role="img" aria-labelledby="title description">
+  <title id="title">LIN frame structure</title>
+  <desc id="description">A left-to-right LIN frame: the master sends the Break field, Sync, and PID as the Header; the Break field includes a dominant Break and recessive delimiter. The publisher sends Data and Checksum as the Response.</desc>
+  <rect width="1180" height="310" rx="18" fill="#f8fafc"/>
+
+  <text x="365" y="46" fill="#0f766e" font-family="sans-serif" font-size="16" font-weight="700" letter-spacing="1" text-anchor="middle">HEADER · MASTER</text>
+  <line x1="30" y1="62" x2="700" y2="62" stroke="#99f6e4" stroke-width="3" stroke-linecap="round"/>
+  <text x="930" y="46" fill="#6d28d9" font-family="sans-serif" font-size="16" font-weight="700" letter-spacing="1" text-anchor="middle">RESPONSE · PUBLISHER</text>
+  <line x1="710" y1="62" x2="1150" y2="62" stroke="#ddd6fe" stroke-width="3" stroke-linecap="round"/>
+
+  <rect x="30" y="82" width="250" height="150" rx="12" fill="#ffffff" stroke="#99f6e4" stroke-width="2"/>
+  <text x="155" y="120" fill="#172033" font-family="sans-serif" font-size="19" font-weight="700" text-anchor="middle">Break</text>
+  <text x="155" y="162" fill="#0f766e" font-family="sans-serif" font-size="15" font-weight="600" text-anchor="middle">≥13 dominant bit times</text>
+  <text x="155" y="197" fill="#64748b" font-family="sans-serif" font-size="14" text-anchor="middle">Delimiter: ≥1 recessive bit time</text>
+
+  <rect x="290" y="82" width="170" height="150" rx="12" fill="#ffffff" stroke="#99f6e4" stroke-width="2"/>
+  <text x="375" y="120" fill="#172033" font-family="sans-serif" font-size="19" font-weight="700" text-anchor="middle">Sync</text>
+  <text x="375" y="162" fill="#0f766e" font-family="sans-serif" font-size="16" font-weight="600" text-anchor="middle">1 byte</text>
+  <text x="375" y="197" fill="#64748b" font-family="sans-serif" font-size="14" text-anchor="middle">0x55</text>
+
+  <rect x="470" y="82" width="230" height="150" rx="12" fill="#ffffff" stroke="#99f6e4" stroke-width="2"/>
+  <text x="585" y="120" fill="#172033" font-family="sans-serif" font-size="19" font-weight="700" text-anchor="middle">PID</text>
+  <text x="585" y="162" fill="#0f766e" font-family="sans-serif" font-size="16" font-weight="600" text-anchor="middle">1 byte</text>
+  <text x="585" y="197" fill="#64748b" font-family="sans-serif" font-size="14" text-anchor="middle">6-bit ID + parity</text>
+
+  <rect x="710" y="82" width="230" height="150" rx="12" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+  <text x="825" y="120" fill="#172033" font-family="sans-serif" font-size="19" font-weight="700" text-anchor="middle">Data</text>
+  <text x="825" y="162" fill="#6d28d9" font-family="sans-serif" font-size="16" font-weight="600" text-anchor="middle">1–8 bytes</text>
+  <text x="825" y="197" fill="#64748b" font-family="sans-serif" font-size="14" text-anchor="middle">Response payload</text>
+
+  <rect x="950" y="82" width="200" height="150" rx="12" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+  <text x="1050" y="120" fill="#172033" font-family="sans-serif" font-size="19" font-weight="700" text-anchor="middle">Checksum</text>
+  <text x="1050" y="162" fill="#6d28d9" font-family="sans-serif" font-size="16" font-weight="600" text-anchor="middle">1 byte</text>
+  <text x="1050" y="197" fill="#64748b" font-family="sans-serif" font-size="14" text-anchor="middle">Response validation</text>
+
+  <text x="590" y="278" fill="#64748b" font-family="sans-serif" font-size="14" text-anchor="middle">Fields are transmitted from left to right.</text>
+</svg>

@@ -1,0 +1,57 @@
+# Kconfig for rts_lin
+
+menu "rts_lin"
+
+config RTS_LIN_ENABLE
+    bool "Enable rts_lin"
+    default n
+    help
+        Select this to enable the rts_lin component.
+
+choice RTS_LIN_NODE
+    prompt "LIN node mode"
+    depends on RTS_LIN_ENABLE
+    default RTS_LIN_NODE_MASTER
+    help
+        Select whether this node operates as a LIN master or slave.
+
+config RTS_LIN_NODE_MASTER
+    bool "Master"
+
+config RTS_LIN_NODE_SLAVE
+    bool "Slave"
+
+endchoice
+
+config RTS_LIN_MASTER_SCHEDULE_INTERVAL_MS
+    int "Master frame scheduling interval in ms"
+    depends on RTS_LIN_ENABLE && RTS_LIN_NODE_MASTER
+    default 25
+    range 10 1000
+    help
+        Select this to set the LIN scheduling time in ms.
+
+config RTS_LIN_MAX_PAYLOAD_LEN
+    int "Max data length of LIN frame"
+    depends on RTS_LIN_ENABLE
+    default 8
+    range 1 252
+    help
+        Select this to set the max data length of LIN frame.
+
+config RTS_LIN_BAUDRATE
+    int "LIN baudrate"
+    depends on RTS_LIN_ENABLE
+    default 19200
+    range 1200 115200
+    help
+        Select this to set the LIN UART baudrate.
+
+config RTS_LIN_DEBUG_ENABLE
+    bool "Enable rts_lin debug"
+    depends on RTS_LIN_ENABLE
+    default n
+    help
+        Select this to enable the rts_lin debug.
+
+endmenu
