@@ -45,9 +45,9 @@ bool rts_lin_init(const rts_lin_frame_t *frames, uint8_t num_frames);
 
 uint32_t rts_lin_port_get_tick_ms(void);
 void rts_lin_port_send_break(void);
-void rts_lin_port_tx_empty_enable(bool en);
+void rts_lin_port_tx_empty_interrupt_enable(bool en);
 
-uint8_t rts_lin_get_tx_byte(uint8_t *data);
+uint8_t rts_lin_tx_pop_byte(uint8_t *data);
 
 void rts_lin_rx_break(void);
 void rts_lin_rx_byte(uint8_t byte);

@@ -18,7 +18,7 @@ void rts_lin_port_send_break(void)
     break_count++;
 }
 
-void rts_lin_port_tx_empty_enable(bool en)
+void rts_lin_port_tx_empty_interrupt_enable(bool en)
 {
     tx_empty_enabled = en;
 }
@@ -60,12 +60,12 @@ static void test_get_tx_byte_returns_error_when_empty(void)
 {
     uint8_t byte = 0;
 
-    TEST_ASSERT_EQUAL_UINT8(0, rts_lin_get_tx_byte(&byte));
+    TEST_ASSERT_EQUAL_UINT8(0, rts_lin_tx_pop_byte(&byte));
 }
 
 static void test_get_tx_byte_rejects_null_output(void)
 {
-    TEST_ASSERT_EQUAL_UINT8(0, rts_lin_get_tx_byte(NULL));
+    TEST_ASSERT_EQUAL_UINT8(0, rts_lin_tx_pop_byte(NULL));
 }
 
 static void test_invalid_frame_table_is_rejected(void)
@@ -105,10 +105,10 @@ static void test_slave_publishes_response_after_matching_header(void)
     TEST_ASSERT_TRUE(tx_empty_enabled);
     for(uint8_t i = 0; i < sizeof(expected); i++)
     {
-        TEST_ASSERT_EQUAL_UINT8(1, rts_lin_get_tx_byte(&byte));
+        TEST_ASSERT_EQUAL_UINT8(1, rts_lin_tx_pop_byte(&byte));
         TEST_ASSERT_EQUAL_HEX8(expected[i], byte);
     }
-    TEST_ASSERT_EQUAL_UINT8(0, rts_lin_get_tx_byte(&byte));
+    TEST_ASSERT_EQUAL_UINT8(0, rts_lin_tx_pop_byte(&byte));
 }
 
 static void test_slave_ignores_invalid_pid(void)

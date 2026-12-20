@@ -64,7 +64,7 @@ void rts_lin_port_send_break(void)
     // todo: send lin break
 }
 
-void rts_lin_port_tx_empty_enable(bool en)
+void rts_lin_port_tx_empty_interrupt_enable(bool en)
 {
     // todo: tx empty isr enable
 }
@@ -105,8 +105,8 @@ int main(void)
 The application supplies the platform functions declared in the header:
 
 - `rts_lin_port_get_tick_ms()` returns a monotonically increasing millisecond tick; the master uses it for frame scheduling.
-- `rts_lin_port_send_break()` transmits a LIN break. The application/UART driver must then drain bytes using `rts_lin_get_tx_byte()` and transmit them.
-- `rts_lin_port_tx_empty_enable(bool en)` enables or disables the UART transmit-empty interrupt. A slave calls it with `true` after preparing a response; in the TX-empty ISR, send bytes returned by `rts_lin_get_tx_byte()` and disable the interrupt when it returns `0`.
+- `rts_lin_port_send_break()` transmits a LIN break. The application/UART driver must then drain bytes using `rts_lin_tx_pop_byte()` and transmit them.
+- `rts_lin_port_tx_empty_interrupt_enable(bool en)` enables or disables the UART transmit-empty interrupt. A slave calls it with `true` after preparing a response; in the TX-empty ISR, send bytes returned by `rts_lin_tx_pop_byte()` and disable the interrupt when it returns `0`.
 - Pass received bytes to `rts_lin_rx_byte()`. Notify the component of a received break with `rts_lin_rx_break()`.
 - Call `rts_lin_task()` regularly to process received frames and, in master mode, schedule outgoing frames.
 

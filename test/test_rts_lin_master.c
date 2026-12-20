@@ -63,12 +63,12 @@ static void test_get_tx_byte_returns_error_when_empty(void)
 {
     uint8_t byte = 0;
 
-    TEST_ASSERT_EQUAL_UINT8(0, rts_lin_get_tx_byte(&byte));
+    TEST_ASSERT_EQUAL_UINT8(0, rts_lin_tx_pop_byte(&byte));
 }
 
 static void test_get_tx_byte_rejects_null_output(void)
 {
-    TEST_ASSERT_EQUAL_UINT8(0, rts_lin_get_tx_byte(NULL));
+    TEST_ASSERT_EQUAL_UINT8(0, rts_lin_tx_pop_byte(NULL));
 }
 
 static void test_invalid_frame_table_is_rejected(void)
@@ -102,10 +102,10 @@ static void test_master_schedules_publish_frame_with_enhanced_checksum(void)
     TEST_ASSERT_EQUAL_UINT8(1, break_count);
     for(uint8_t i = 0; i < sizeof(expected); i++)
     {
-        TEST_ASSERT_EQUAL_UINT8(1, rts_lin_get_tx_byte(&byte));
+        TEST_ASSERT_EQUAL_UINT8(1, rts_lin_tx_pop_byte(&byte));
         TEST_ASSERT_EQUAL_HEX8(expected[i], byte);
     }
-    TEST_ASSERT_EQUAL_UINT8(0, rts_lin_get_tx_byte(&byte));
+    TEST_ASSERT_EQUAL_UINT8(0, rts_lin_tx_pop_byte(&byte));
 }
 
 static void test_master_waits_for_pending_transmission(void)
@@ -119,7 +119,7 @@ static void test_master_waits_for_pending_transmission(void)
     rts_lin_task();
     TEST_ASSERT_EQUAL_UINT8(1, break_count);
 
-    while(rts_lin_get_tx_byte(&byte))
+    while(rts_lin_tx_pop_byte(&byte))
     {
     }
     advance_schedule();

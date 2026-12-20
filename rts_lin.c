@@ -185,7 +185,7 @@ static void rts_lin_slave_response(const rts_lin_frame_t *frame)
         tx_buffer->write_index        = frame->len + 1;
         tx_buffer->read_index         = 0;
         local_printf("slave respnse PID:0x%02X\n", pid);
-        rts_lin_port_tx_empty_enable(true);
+        rts_lin_port_tx_empty_interrupt_enable(true);
     }
 }
 #else
@@ -217,7 +217,7 @@ static void rts_lin_master_send(const rts_lin_frame_t *frame)
 }
 #endif
 
-uint8_t rts_lin_get_tx_byte(uint8_t *data)
+uint8_t rts_lin_tx_pop_byte(uint8_t *data)
 {
     if(data == NULL)
     {
